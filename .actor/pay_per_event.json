@@ -1,0 +1,12 @@
+{
+  "pricing-page-checked": {
+    "eventTitle": "Pricing Page Checked",
+    "eventDescription": "One public SaaS pricing page fetched, parsed via JSON-LD, pricing cards, or comparison tables, checked for plan confidence and issues, and pushed to the dataset ($10.00 per 1,000 pages).",
+    "eventPriceUsd": 0.01
+  },
+  "diff-report-generated": {
+    "eventTitle": "Diff Report Generated",
+    "eventDescription": "One complete run bundle generated including pricing-snapshot.json, deterministic diff-report.json, and shareable pricing-report.md in the Key-Value Store.",
+    "eventPriceUsd": 0.02
+  }
+}

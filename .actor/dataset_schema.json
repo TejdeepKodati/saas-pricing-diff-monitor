@@ -1,0 +1,134 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Fetched pricing page URL."
+      },
+      "status": {
+        "type": ["integer", "null"],
+        "description": "HTTP status code returned for the page."
+      },
+      "title": {
+        "type": "string",
+        "description": "Page HTML title."
+      },
+      "planCount": {
+        "type": "integer",
+        "description": "Number of distinct pricing plans extracted from the page."
+      },
+      "plans": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "description": "Extracted plan objects containing name, price, currency, billing cadence, raw label, unit, features, and source."
+      },
+      "hasFreeTier": {
+        "type": "boolean",
+        "description": "True if a free ($0) tier was detected on the page."
+      },
+      "hasEnterpriseCustom": {
+        "type": "boolean",
+        "description": "True if a custom / contact-sales / enterprise tier was detected."
+      },
+      "extractionStrategy": {
+        "type": "string",
+        "description": "Strategy used to extract plans (json-ld, pricing-card, pricing-table, mixed, or none)."
+      },
+      "extractionConfidence": {
+        "type": "string",
+        "description": "Extraction confidence rating: high, medium, or low."
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Warnings or errors encountered on the page."
+      },
+      "recordType": {
+        "type": "string",
+        "description": "Set to 'summary' on the final run summary record."
+      },
+      "comparedAgainstBaseline": {
+        "type": "boolean",
+        "description": "True if this run compared against a previous snapshot baseline (summary record)."
+      },
+      "pagesChanged": {
+        "type": "integer",
+        "description": "Number of monitored pages with detected plan, price, or feature diffs (summary record)."
+      },
+      "totalChanges": {
+        "type": "integer",
+        "description": "Total number of pricing, plan, page, and feature changes detected (summary record)."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "status",
+          "planCount",
+          "hasFreeTier",
+          "hasEnterpriseCustom",
+          "extractionConfidence",
+          "issues",
+          "recordType",
+          "pagesChanged",
+          "totalChanges"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "status": {
+            "label": "HTTP",
+            "format": "number"
+          },
+          "planCount": {
+            "label": "Plans",
+            "format": "number"
+          },
+          "hasFreeTier": {
+            "label": "Free Tier",
+            "format": "boolean"
+          },
+          "hasEnterpriseCustom": {
+            "label": "Enterprise",
+            "format": "boolean"
+          },
+          "extractionConfidence": {
+            "label": "Confidence",
+            "format": "text"
+          },
+          "issues": {
+            "label": "Issues",
+            "format": "array"
+          },
+          "recordType": {
+            "label": "Type",
+            "format": "text"
+          },
+          "pagesChanged": {
+            "label": "Pages Changed",
+            "format": "number"
+          },
+          "totalChanges": {
+            "label": "Total Changes",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}

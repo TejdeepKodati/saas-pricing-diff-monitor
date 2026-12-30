@@ -1,0 +1,33 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SaaS Pricing & Plan Diff Monitor Output",
+  "description": "Per-page extracted pricing records, summary diff record, and generated pricing-snapshot.json, diff-report.json, and pricing-report.md artifacts.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Pricing Monitor Overview Table",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "dataset": {
+      "type": "string",
+      "title": "Full Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "pricingSnapshot": {
+      "type": "string",
+      "title": "Pricing Snapshot JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/pricing-snapshot.json"
+    },
+    "diffReport": {
+      "type": "string",
+      "title": "Diff Report JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/diff-report.json"
+    },
+    "pricingReport": {
+      "type": "string",
+      "title": "Pricing Report Markdown",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/pricing-report.md"
+    }
+  }
+}

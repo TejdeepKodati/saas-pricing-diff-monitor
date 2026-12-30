@@ -1,0 +1,72 @@
+{
+  "title": "SaaS Pricing & Plan Diff Monitor Input",
+  "description": "Monitor one or more public SaaS pricing pages, extract structured plan tiers and features, and diff changes against a previous snapshot JSON or a persistent named Key-Value Store baseline.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Pricing Page URLs",
+      "type": "array",
+      "description": "One or more public HTTP/HTTPS SaaS pricing page URLs to extract and monitor.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://example.com/pricing"
+        }
+      ]
+    },
+    "maxPages": {
+      "title": "Max Pages",
+      "type": "integer",
+      "description": "Maximum number of pricing pages to process in one run. Free-tier preview runs are capped at 3 pages.",
+      "editor": "number",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "Check and obey each origin's robots.txt before fetching pricing pages.",
+      "default": true
+    },
+    "requestDelayMs": {
+      "title": "Request Delay (ms)",
+      "type": "integer",
+      "description": "Polite delay between page fetches in milliseconds.",
+      "editor": "number",
+      "default": 300,
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "userAgent": {
+      "title": "User-Agent Header",
+      "type": "string",
+      "description": "Custom HTTP User-Agent string used for requests and robots.txt checks.",
+      "editor": "textfield",
+      "default": "SaasPricingDiffMonitor/0.1 (+https://github.com/TejdeepKodati/saas-pricing-diff-monitor)"
+    },
+    "previousSnapshot": {
+      "title": "Previous Snapshot JSON (optional)",
+      "type": "object",
+      "description": "Optional baseline pricing-snapshot.json from an earlier run to diff against. When omitted in Apify Cloud and persistSnapshotStoreName is set, the latest saved pricing-snapshot.json is loaded automatically.",
+      "editor": "json"
+    },
+    "persistSnapshotStoreName": {
+      "title": "Persistent Snapshot KV Store Name (optional)",
+      "type": "string",
+      "description": "Optional named Apify Key-Value Store used to load the previous baseline snapshot and persist the latest pricing-snapshot.json across scheduled runs.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "includeRawPlansMarkdown": {
+      "title": "Include Plans Markdown in Dataset Records",
+      "type": "boolean",
+      "description": "Include per-page Markdown summary of extracted plans inside each pushed dataset item. The combined pricing-report.md is always saved in the Key-Value Store.",
+      "default": true
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}

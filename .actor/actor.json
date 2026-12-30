@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "saas-pricing-diff-monitor",
+  "title": "SaaS Pricing & Plan Diff Monitor",
+  "description": "Monitors public SaaS pricing pages, extracts structured plans, currencies, billing cadences, and feature bullets via JSON-LD, pricing cards, and tables, computes deterministic snapshot diffs (price increases/decreases, added/removed plans, feature changes), and generates shareable Markdown and JSON reports.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "memoryMbytes": 256,
+    "timeoutSecs": 300
+  }
+}
