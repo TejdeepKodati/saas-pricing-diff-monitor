@@ -156,9 +156,12 @@ def test_all_actor_and_skill_files_pure_ascii():
     targets: list[pathlib.Path] = [
         p
         for p in ACTOR_ROOT.rglob("*")
-        if p.is_file()
-        and "__pycache__" not in p.parts
-        and ".pytest_cache" not in p.parts
+        if (
+            p.is_file()
+            and ".git" not in p.parts
+            and "__pycache__" not in p.parts
+            and ".pytest_cache" not in p.parts
+        )
     ]
     targets.append(SKILL_PATH)
 
